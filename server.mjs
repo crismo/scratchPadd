@@ -1,16 +1,17 @@
 import express from "express";
+import errorHandler from "./modules/errorHandler.mjs";
+import snitch from "./modules/snitch.mjs";
+import contentRouter from "./routes/contentAPI.mjs";
 
-const PORT = 8080;
+const PORT = process.env.PORT || 8080;
 const app = new express();
+const serverSnitch = snitch(true);
 
+app.use(serverSnitch);
 app.use(express.static('public'))
+app.use("/content", contentRouter)
 
-
-app.get('/', (req, res) => {
-    res.send('Hello Class!')
-})
-
-
+app.use(errorHandler);
 app.listen(PORT, () => {
     console.log(`Example app listening on port ${PORT}`)
 })
