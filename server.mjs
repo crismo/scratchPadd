@@ -11,7 +11,7 @@ const serverSnitch = snitch(true);
 
 app.use(serverSnitch);
 app.use(express.static('public'))
-app.user("/user", securityAudit, userRouter);
+app.use("/user", securityAudit, userRouter);
 app.use("/content", contentRouter);
 
 app.use(errorHandler);

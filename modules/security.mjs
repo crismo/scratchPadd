@@ -1,4 +1,4 @@
-import { createHmac } from ('node:crypto');
+import { createHmac } from 'node:crypto';
 
 function securityAudit(req, res, next) {
 
